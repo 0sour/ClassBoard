@@ -58,6 +58,18 @@ describe('SiteFooter', () => {
     w.unmount()
   })
 
+  it('公安备案号用编号生成官方查询链接', async () => {
+    mocked.getPublicSite.mockResolvedValue(site({ policeIcp: '京公网安备11000000000000号' }))
+    const w = mount(SiteFooter)
+    await flushPromises()
+
+    const police = w.get('a[href="https://beian.mps.gov.cn/#/query/webSearch?code=11000000000000"]')
+    expect(police.text()).toBe('京公网安备11000000000000号')
+    expect(police.attributes('target')).toBe('_blank')
+    expect(police.find('img').attributes('src')).toBe('/beian.png')
+    w.unmount()
+  })
+
   it('开启统计后当天首次访问记一次并显示今日 / 累计', async () => {
     mocked.getPublicSite.mockResolvedValue(site({ showVisits: true }))
     mocked.recordVisit.mockResolvedValue({ today: 3, total: 128 })

@@ -20,6 +20,8 @@ const props = withDefaults(
 const GITHUB_URL = 'https://github.com/0sour/ClassBoard'
 const ICP_URL = 'https://beian.miit.gov.cn/'
 const POLICE_URL = 'https://beian.mps.gov.cn/'
+/** 公安备案号里带数字编号：用它拼官方查询地址（如 豫公网安备41150302000229号） */
+const POLICE_QUERY = 'https://beian.mps.gov.cn/#/query/webSearch?code='
 const VISIT_DAY_KEY = 'classboard.visit.day'
 
 const site = ref<SiteSettings | null>(null)
@@ -28,6 +30,10 @@ const year = new Date().getFullYear()
 
 const hasMeta = computed(() => Boolean(stats.value || site.value?.icp || site.value?.policeIcp))
 const showStats = computed(() => Boolean(site.value?.showVisits && stats.value))
+const policeHref = computed(() => {
+  const code = (site.value?.policeIcp ?? '').match(/\d{8,}/)?.[0]
+  return code ? POLICE_QUERY + code : POLICE_URL
+})
 
 function todayKey(): string {
   return new Date().toLocaleDateString('sv-SE')
@@ -79,7 +85,10 @@ onMounted(async () => {
     <p v-if="hasMeta" class="line line--meta">
       <span v-if="showStats">今日访问 {{ fmt(stats!.today) }} 次 · 累计 {{ fmt(stats!.total) }} 次</span>
       <a v-if="site?.icp" class="link" :href="ICP_URL" target="_blank" rel="noopener noreferrer">{{ site.icp }}</a>
-      <a v-if="site?.policeIcp" class="link" :href="POLICE_URL" target="_blank" rel="noopener noreferrer">{{ site.policeIcp }}</a>
+      <a v-if="site?.policeIcp" class="link police-link" :href="policeHref" target="_blank" rel="noopener noreferrer">
+        <img class="police-icon" :src="'/beian.png'" alt="" />
+        {{ site.policeIcp }}
+      </a>
     </p>
   </footer>
 </template>
@@ -135,6 +144,18 @@ onMounted(async () => {
 .link:hover {
   color: var(--color-brand);
   text-decoration: underline;
+}
+
+.police-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.police-icon {
+  display: block;
+  width: auto;
+  height: 14px;
 }
 
 @media (min-width: 768px) {

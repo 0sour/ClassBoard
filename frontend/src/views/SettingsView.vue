@@ -1571,7 +1571,7 @@ function formatTime(iso: string | null): string {
             class="text-input"
             type="text"
             maxlength="80"
-            placeholder="选填，如：苏公网安备 3202XXXXXXXXXX号"
+            placeholder="选填，如：京公网安备 11000000000000号"
           />
         </label>
         <p class="weather-hint">
