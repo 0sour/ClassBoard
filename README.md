@@ -118,7 +118,7 @@ CLASSBOARD_DATA_DIR=../backups/demo-seed node index.js   # 账号 demo / demo123
 # 后端集成测试（80 项）
 cd server && npm test
 
-# 前端单元测试（159 项）
+# 前端单元测试（160 项）
 cd frontend && npm test
 
 # 代码检查（前后端各自）
